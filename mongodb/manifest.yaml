@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+   name: mongodb
+   labels:
+     project: roboshop
+     environment: dev
+     tier: db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+     project: roboshop
+     environment: dev
+     tier: db
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        environment: dev
+        tier: db
+    spec:
+      containers:
+        - name: mongodb
+          image: anilkumarpatnana/roboshop-mongodb:7.0-v2
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "125Mi"
+            limits:
+              cpu: "150m"
+              memory: "150Mi"
+          ports:
+            - protocol: TCP
+              port: 27017
+              
