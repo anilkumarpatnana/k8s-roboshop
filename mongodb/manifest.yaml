@@ -6,7 +6,6 @@ metadata:
    labels:
      project: roboshop
      environment: dev
-     component: mongodb
      tier: db
 spec:
   replicas: 1
@@ -46,7 +45,6 @@ metadata:
    labels:
      project: roboshop
      environment: dev
-     component: mongodb
      tier: db 
 spec:
   type: ClusterIP
