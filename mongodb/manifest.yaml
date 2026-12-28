@@ -30,7 +30,7 @@ spec:
               memory: "125Mi"
             limits:
               cpu: "150m"
-              memory: "200Mi"
+              memory: "300Mi"
           ports:
             - protocol: TCP
               containerPort: 27017    
