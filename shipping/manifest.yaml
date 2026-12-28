@@ -62,8 +62,8 @@ spec:
                 cpu: "100m"
                 memory: "125Mi"
              limits:
-                cpu: "125m"
-                memory: "300Mi"
+                cpu: "140m"
+                memory: "300Mi" 
           ports:
             - protocol: TCP
               containerPort: 8080
