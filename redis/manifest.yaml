@@ -27,6 +27,13 @@ spec:
      containers:
       - name: redis
         image: anilkumarpatnana/roboshop-redis:7.0-v2
+        resources:
+            requests:
+              cpu: "100m"
+              memory: "125Mi"
+            limits:
+              cpu: "150m"
+              memory: "300Mi"
         ports:
          - protocol: TCP
            containerPort: 6379
