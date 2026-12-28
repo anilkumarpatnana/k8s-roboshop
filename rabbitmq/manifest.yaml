@@ -7,8 +7,8 @@ metadata:
      environment: dev
      tier: db
 stringData:
-  RABBITMQ_DEFAULT_USER: roboshop
-  RABBITMQ_DEFAULT_PASS: roboshop123
+  RABBITMQ_DEFAULT_USER: cm9ib3Nob3A=
+  RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjM=
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -65,4 +65,7 @@ spec:
      environment: dev
      component: rabbitmq
      tier: db
+  ports:
+    - port: 5672
+      targetPort: 5672
     
