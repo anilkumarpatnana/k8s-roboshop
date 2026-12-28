@@ -25,7 +25,7 @@ spec:
     matchLabels:
        project: roboshop
        environment: dev
-       component: roboshop
+       component: catalogue
        tier: backend
   template:
     metadata:
