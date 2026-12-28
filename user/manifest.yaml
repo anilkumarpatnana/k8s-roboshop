@@ -1,3 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+   name: user-configmap
+   namespace: roboshop
+   labels:
+      project: roboshop
+      environment: dev
+      tier: backend
+data:
+    REDIS_URL: redis://redis-service:6379
+    MONGO_URL: mongodb://mongodb-service:27017/users
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -33,6 +46,9 @@ spec:
                   limits:
                      cpu: "125m"
                      memory: "150Mi"
+               envFrom:
+                - configMapRef:
+                    name: user-configmap
                ports:
                  - protocol: TCP
                    containerPort: 8080
