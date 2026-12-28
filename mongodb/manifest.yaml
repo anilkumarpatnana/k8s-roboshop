@@ -6,6 +6,7 @@ metadata:
    labels:
      project: roboshop
      environment: dev
+     component: mongodb
      tier: db
 spec:
   replicas: 1
@@ -13,12 +14,14 @@ spec:
     matchLabels:
      project: roboshop
      environment: dev
+     component: mongodb
      tier: db
   template:
     metadata:
       labels:
         project: roboshop
         environment: dev
+        component: mongodb
         tier: db
     spec:
       containers:
@@ -43,12 +46,14 @@ metadata:
    labels:
      project: roboshop
      environment: dev
+     component: mongodb
      tier: db 
 spec:
   type: ClusterIP
   selector:
      project: roboshop
      environment: dev
+     component: mongodb
      tier: db
   ports:
    - port: 27017
