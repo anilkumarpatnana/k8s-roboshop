@@ -58,12 +58,12 @@ spec:
             - secretRef:
                  name: shipping-secret
           resources:
-             requests:
-                cpu: "100m"
-                memory: "125Mi"
-             limits:
-                cpu: "140m"
-                memory: "300Mi" 
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"    # 1 full CPU core burst so Java doesn't get throttled
+              memory: "512Mi" # safer headroom for the JVM 
           ports:
             - protocol: TCP
               containerPort: 8080
