@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+   name: shipping-configmap
+   namespace: roboshop
+   labels:
+     project: roboshop
+     environment: dev
+     tier: backend
+data:
+  CART_ENDPOINT: "cart-service:8080"
+  DB_HOST: mysql-service
+---
+apiVersion: v1
+kind: Secret
+metadata:
+   name: shipping-secret
+   namespace: roboshop
+   labels:
+     project: roboshop
+     environment: dev
+     tier: backend
+data:
+   DB_USER: c2hpcHBpbmc=
+   DB_PASSWORD: Um9ib1Nob3BAMQ==
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: shipping-deployment
+   namespace: roboshop
+   labels:
+     project: roboshop
+     environment: dev
+     tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+       project: roboshop
+       environment: dev
+       component: shipping
+       tier: backend
+  template:
+    metadata:
+       labels:
+          project: roboshop
+          environment: dev
+          component: shipping
+          tier: backend
+    spec:
+      containers:
+        - name: shipping
+          image: anilkumarpatnana/roboshop-shipping:v2
+          envFrom:
+            - configMapRef:
+                 name: shipping-configmap
+            - secretRef:
+                 name: shipping-secret
+          resources:
+             requests:
+                cpu: "100m"
+                memory: "125Mi"
+             limits:
+                cpu: "125m"
+                memory: "150Mi"
+          ports:
+            - protocol: TCP
+              containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+   name: shipping-service
+   namespace: roboshop
+   labels:
+     project: roboshop
+     environment: dev
+     tier: backend
+spec:
+  type: ClusterIP
+  selector:
+    project: roboshop
+    environment: dev
+    component: shipping
+    tier: backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+
+
+
+
+
+
+
