@@ -149,24 +149,24 @@ spec:
                 cpu: "125m"
                 memory: "150Mi"
           ports:
-            - protocol: TCP
+            - name: liveness-port
               containerPort: 80
           startupProbe:
             httpGet:
                 path: /health
-                port: 8080
+                port: liveness-port
             failureThreshold: 30
             periodSeconds: 10
           livenessProbe:
             httpGet:
-            path: /health
-            port: 8080
+              path: /health
+              port: liveness-port
             periodSeconds: 10
             failureThreshold: 1
           readinessProbe:
             httpGet:
-            path: /health
-            port: 8080
+              path: /health
+              port: liveness-port
             periodSeconds: 10
             failureThreshold: 1
             initialDelaySeconds: 5              
