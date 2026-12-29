@@ -55,6 +55,25 @@ spec:
       containers:
         - name: payment
           image: anilkumarpatnana/roboshop-payment:v2
+          startupProbe:
+            httpGet:
+                path: /health
+                port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+            path: /health
+            port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+          readinessProbe:
+            httpGet:
+            path: /health
+            port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+            initialDelaySeconds: 5
           envFrom:
             - configMapRef:
                  name: payment-configmap

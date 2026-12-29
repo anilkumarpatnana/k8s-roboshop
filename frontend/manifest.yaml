@@ -151,6 +151,25 @@ spec:
           ports:
             - protocol: TCP
               containerPort: 80
+          startupProbe:
+            httpGet:
+                path: /health
+                port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+            path: /health
+            port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+          readinessProbe:
+            httpGet:
+            path: /health
+            port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+            initialDelaySeconds: 5              
       volumes:                     # <-- added volumes block
         - name: nginx-config
           configMap:
