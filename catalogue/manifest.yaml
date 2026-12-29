@@ -38,6 +38,29 @@ spec:
       containers:
         - name: catalogue
           image: anilkumarpatnana/roboshop-catalogue:v2
+          startupProbe:
+             httpGet:
+               path: /health
+               port: 8080
+             failureThreshold: 30
+             periodSeconds: 10
+
+    # 2. Checks if the process itself is deadlocked (no external deps)
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+
+    # 3. Checks if the app (and its dependencies) can serve traffic
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 1
+            initialDelaySeconds: 5
           envFrom:
             - configMapRef:
                  name: catalogue-configmap
